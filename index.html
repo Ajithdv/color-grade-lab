@@ -3,39 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Color Grade &amp; LUT Lab | Ajith.Studio</title>
+  <title>Color Grade &amp; LUT Lab Pro | Ajith.Studio</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="min-h-screen bg-[#07070e] text-slate-100 antialiased">
-  <header class="border-b border-white/10 bg-black/40 backdrop-blur">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+  <header class="border-b border-white/10 bg-black/50 backdrop-blur">
+    <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5">
       <div>
         <p class="font-mono text-[11px] uppercase tracking-[0.25em] text-rose-400">Ajith.Studio Lab</p>
-        <h1 class="text-lg font-bold">Color Grade &amp; .CUBE LUT Playground</h1>
+        <h1 class="text-lg font-bold">Color Grade &amp; .CUBE LUT Studio</h1>
       </div>
-      <a href="https://ajithdv.github.io/portfolio/" class="rounded-full border border-white/15 px-4 py-1.5 font-mono text-xs text-slate-300 transition hover:border-violet-400 hover:text-white">Portfolio &rarr;</a>
+      <div class="flex items-center gap-2.5">
+        <button id="hold-raw-btn" type="button" class="rounded-full border border-white/20 bg-white/5 px-3.5 py-1.5 font-mono text-xs text-slate-200 transition hover:border-rose-400">Hold to Compare RAW</button>
+        <a href="https://ajithdv.github.io/portfolio/" class="rounded-full border border-white/15 px-4 py-1.5 font-mono text-xs text-slate-300 transition hover:border-violet-400 hover:text-white">Portfolio &rarr;</a>
+      </div>
     </div>
   </header>
 
-  <main class="mx-auto grid max-w-6xl gap-8 px-4 py-8 lg:grid-cols-12">
-    <!-- Controls -->
-    <section class="space-y-5 rounded-3xl border border-white/10 bg-white/[0.03] p-6 lg:col-span-4">
+  <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 lg:grid-cols-12">
+    <!-- Left Control Panel -->
+    <section class="space-y-5 rounded-3xl border border-white/10 bg-white/[0.03] p-5 lg:col-span-4">
+      <!-- Upload + Sample Switcher -->
       <div>
-        <label class="block font-mono text-xs uppercase tracking-wider text-slate-400">Upload Frame</label>
+        <div class="flex items-center justify-between">
+          <label class="font-mono text-xs uppercase tracking-wider text-slate-400">Source Frame</label>
+          <span class="font-mono text-[10px] text-slate-500">or drop image on canvas</span>
+        </div>
         <input id="img-upload" type="file" accept="image/*" class="mt-2 block w-full cursor-pointer rounded-xl border border-white/15 bg-black/40 px-3 py-2 text-xs text-slate-300 file:mr-3 file:rounded-lg file:border-0 file:bg-violet-600 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white" />
-      </div>
-
-      <div>
-        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">Quick Looks</p>
-        <div class="mt-2 grid grid-cols-2 gap-2 text-xs">
-          <button type="button" data-preset="reset" class="preset-btn rounded-xl bg-white/10 px-3 py-2 font-medium hover:bg-white/20">Reset (RAW)</button>
-          <button type="button" data-preset="cinema" class="preset-btn rounded-xl bg-violet-600/80 px-3 py-2 font-medium hover:bg-violet-600">Teal &amp; Orange</button>
-          <button type="button" data-preset="moody" class="preset-btn rounded-xl bg-white/10 px-3 py-2 font-medium hover:bg-white/20">Moody Film</button>
-          <button type="button" data-preset="vivid" class="preset-btn rounded-xl bg-white/10 px-3 py-2 font-medium hover:bg-white/20">Commercial Pop</button>
+        <div class="mt-2 grid grid-cols-3 gap-1.5 font-mono text-[11px]">
+          <button type="button" data-sample="sunset" class="sample-btn rounded-lg bg-violet-600 px-2 py-1.5 text-white">Sunset</button>
+          <button type="button" data-sample="portrait" class="sample-btn rounded-lg bg-white/10 px-2 py-1.5 text-slate-300 hover:bg-white/20">Portrait</button>
+          <button type="button" data-sample="neon" class="sample-btn rounded-lg bg-white/10 px-2 py-1.5 text-slate-300 hover:bg-white/20">Neon</button>
         </div>
       </div>
 
-      <div class="space-y-3 font-mono text-xs">
+      <!-- Looks Presets -->
+      <div>
+        <p class="font-mono text-xs uppercase tracking-wider text-slate-400">LUT Looks</p>
+        <div class="mt-2 grid grid-cols-2 gap-1.5 text-xs">
+          <button type="button" data-preset="reset" class="preset-btn rounded-xl bg-white/10 px-2.5 py-2 font-medium hover:bg-white/20">Reset (RAW)</button>
+          <button type="button" data-preset="cinema" class="preset-btn rounded-xl bg-violet-600/80 px-2.5 py-2 font-medium hover:bg-violet-600">Teal &amp; Orange</button>
+          <button type="button" data-preset="moody" class="preset-btn rounded-xl bg-white/10 px-2.5 py-2 font-medium hover:bg-white/20">Moody Film</button>
+          <button type="button" data-preset="vivid" class="preset-btn rounded-xl bg-white/10 px-2.5 py-2 font-medium hover:bg-white/20">Commercial Pop</button>
+          <button type="button" data-preset="kodak" class="preset-btn rounded-xl bg-white/10 px-2.5 py-2 font-medium hover:bg-white/20">Vintage Kodak</button>
+          <button type="button" data-preset="cyber" class="preset-btn rounded-xl bg-white/10 px-2.5 py-2 font-medium hover:bg-white/20">Cyber Neon</button>
+          <button type="button" data-preset="noir" class="preset-btn col-span-2 rounded-xl bg-white/10 px-2.5 py-2 font-medium hover:bg-white/20">B&amp;W Cinema Noir</button>
+        </div>
+      </div>
+
+      <!-- Tab Switcher: Basic vs Creative -->
+      <div class="grid grid-cols-2 gap-1 rounded-xl bg-black/40 p-1 font-mono text-xs">
+        <button type="button" data-tab="basic" class="tab-btn rounded-lg bg-violet-600 py-1.5 font-semibold text-white">Basic Tone</button>
+        <button type="button" data-tab="creative" class="tab-btn rounded-lg py-1.5 font-semibold text-slate-400 hover:text-white">Creative &amp; Split</button>
+      </div>
+
+      <!-- Basic Sliders -->
+      <div id="panel-basic" class="space-y-2.5 font-mono text-xs">
         <div>
           <div class="flex justify-between text-slate-400"><span>Exposure</span><span id="val-exp">0</span></div>
           <input id="sl-exp" type="range" min="-50" max="50" value="8" class="w-full accent-violet-500" />
@@ -43,6 +66,14 @@
         <div>
           <div class="flex justify-between text-slate-400"><span>Contrast</span><span id="val-con">0</span></div>
           <input id="sl-con" type="range" min="-40" max="60" value="22" class="w-full accent-violet-500" />
+        </div>
+        <div>
+          <div class="flex justify-between text-slate-400"><span>Highlights</span><span id="val-high">0</span></div>
+          <input id="sl-high" type="range" min="-50" max="50" value="-8" class="w-full accent-amber-400" />
+        </div>
+        <div>
+          <div class="flex justify-between text-slate-400"><span>Shadows</span><span id="val-shad">0</span></div>
+          <input id="sl-shad" type="range" min="-50" max="50" value="10" class="w-full accent-sky-400" />
         </div>
         <div>
           <div class="flex justify-between text-slate-400"><span>Saturation</span><span id="val-sat">0</span></div>
@@ -53,77 +84,210 @@
           <input id="sl-temp" type="range" min="-40" max="40" value="12" class="w-full accent-rose-500" />
         </div>
         <div>
+          <div class="flex justify-between text-slate-400"><span>Tint (Green/Magenta)</span><span id="val-tint">0</span></div>
+          <input id="sl-tint" type="range" min="-40" max="40" value="0" class="w-full accent-emerald-400" />
+        </div>
+      </div>
+
+      <!-- Creative & Split-Tone Sliders -->
+      <div id="panel-creative" class="hidden space-y-3 font-mono text-xs">
+        <div class="grid grid-cols-2 gap-3 rounded-xl border border-white/10 bg-black/30 p-3">
+          <div>
+            <div class="flex items-center justify-between text-slate-400"><span>Shadow Tint</span><input id="col-shad" type="color" value="#0ea5e9" class="h-5 w-7 cursor-pointer bg-transparent" /></div>
+            <input id="sl-stint" type="range" min="0" max="60" value="18" class="mt-2 w-full accent-sky-400" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-slate-400"><span>High Tint</span><input id="col-high" type="color" value="#fb923c" class="h-5 w-7 cursor-pointer bg-transparent" /></div>
+            <input id="sl-htint" type="range" min="0" max="60" value="20" class="mt-2 w-full accent-amber-400" />
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between text-slate-400"><span>Matte Fade (Lift Blacks)</span><span id="val-fade">0</span></div>
+          <input id="sl-fade" type="range" min="0" max="40" value="4" class="w-full accent-violet-400" />
+        </div>
+        <div>
+          <div class="flex justify-between text-slate-400"><span>Vignette</span><span id="val-vig">0</span></div>
+          <input id="sl-vig" type="range" min="0" max="70" value="18" class="w-full accent-rose-400" />
+        </div>
+        <div>
           <div class="flex justify-between text-slate-400"><span>Film Grain</span><span id="val-grain">0</span></div>
           <input id="sl-grain" type="range" min="0" max="40" value="8" class="w-full accent-sky-400" />
         </div>
+      </div>
+
+      <!-- Split + Export -->
+      <div class="space-y-3 border-t border-white/10 pt-3 font-mono text-xs">
         <div>
           <div class="flex justify-between text-slate-400"><span>Before / After Split</span><span id="val-split">50%</span></div>
           <input id="sl-split" type="range" min="0" max="100" value="50" class="w-full accent-white" />
         </div>
-      </div>
 
-      <div class="grid grid-cols-2 gap-3 pt-2">
-        <button id="export-png" type="button" class="rounded-xl bg-violet-600 px-3 py-2.5 text-xs font-semibold text-white hover:bg-violet-500">Export PNG</button>
-        <button id="export-cube" type="button" class="rounded-xl border border-white/20 bg-white/5 px-3 py-2.5 text-xs font-semibold text-white hover:border-violet-400">Export .CUBE LUT</button>
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button id="export-png" type="button" class="rounded-xl bg-violet-600 px-2 py-2.5 text-[11px] font-semibold text-white hover:bg-violet-500">PNG</button>
+          <button id="export-jpg" type="button" class="rounded-xl bg-white/10 px-2 py-2.5 text-[11px] font-semibold text-white hover:bg-white/20">JPG</button>
+          <button id="copy-preset" type="button" class="rounded-xl bg-white/10 px-2 py-2.5 text-[11px] font-semibold text-white hover:bg-white/20">Copy JSON</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <select id="lut-size" aria-label="LUT Grid Size" class="rounded-xl border border-white/15 bg-black/50 px-2.5 py-2 text-[11px] text-slate-200">
+            <option value="17">17³ LUT</option>
+            <option value="33">33³ Pro LUT</option>
+          </select>
+          <button id="export-cube" type="button" class="flex-1 rounded-xl border border-violet-400/40 bg-violet-500/15 px-3 py-2 text-[11px] font-semibold text-violet-200 hover:bg-violet-500/25">Export .CUBE LUT</button>
+        </div>
+        <p id="status-msg" class="text-[11px] text-emerald-400"></p>
       </div>
     </section>
 
-    <!-- Canvas Preview -->
-    <section class="flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-black/40 p-4 lg:col-span-8">
-      <canvas id="grade-canvas" class="max-h-[540px] w-full rounded-2xl object-contain shadow-2xl"></canvas>
-      <p class="mt-3 font-mono text-[11px] text-slate-400">LEFT: ORIGINAL RAW · RIGHT: GRADED OUTPUT</p>
+    <!-- Right: Canvas + Live Scopes -->
+    <section class="flex flex-col gap-5 lg:col-span-8">
+      <div id="drop-zone" class="relative flex flex-col items-center justify-center rounded-3xl border border-white/10 bg-black/50 p-4">
+        <canvas id="grade-canvas" class="max-h-[500px] w-full cursor-ew-resize rounded-2xl object-contain shadow-2xl"></canvas>
+        <div class="mt-3 flex w-full items-center justify-between px-2 font-mono text-[11px] text-slate-400">
+          <span>LEFT: ORIGINAL RAW</span>
+          <span>DRAG CANVAS TO WIPE · HOLD SPACE TO COMPARE</span>
+          <span>RIGHT: GRADED</span>
+        </div>
+      </div>
+
+      <!-- Video Scopes Monitor -->
+      <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
+        <div class="mb-3 flex items-center justify-between">
+          <div class="flex items-center gap-2 font-mono text-xs">
+            <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+            <span class="uppercase tracking-wider text-slate-300">Live Scopes</span>
+          </div>
+          <div class="flex gap-1.5 font-mono text-[11px]">
+            <button type="button" data-scope="hist" class="scope-btn rounded-lg bg-violet-600 px-2.5 py-1 text-white">RGB Histogram</button>
+            <button type="button" data-scope="wave" class="scope-btn rounded-lg bg-white/10 px-2.5 py-1 text-slate-300 hover:bg-white/20">Luma Waveform</button>
+          </div>
+        </div>
+        <canvas id="scope-canvas" width="720" height="140" class="h-36 w-full rounded-xl border border-white/10 bg-[#05050a]"></canvas>
+      </div>
     </section>
   </main>
 
   <script>
     const canvas = document.getElementById('grade-canvas');
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const scopeCanvas = document.getElementById('scope-canvas');
+    const scopeCtx = scopeCanvas.getContext('2d');
     const upload = document.getElementById('img-upload');
+    const statusMsg = document.getElementById('status-msg');
 
     const sliders = {
       exp: document.getElementById('sl-exp'),
       con: document.getElementById('sl-con'),
+      high: document.getElementById('sl-high'),
+      shad: document.getElementById('sl-shad'),
       sat: document.getElementById('sl-sat'),
       temp: document.getElementById('sl-temp'),
+      tint: document.getElementById('sl-tint'),
+      stint: document.getElementById('sl-stint'),
+      htint: document.getElementById('sl-htint'),
+      fade: document.getElementById('sl-fade'),
+      vig: document.getElementById('sl-vig'),
       grain: document.getElementById('sl-grain'),
       split: document.getElementById('sl-split'),
     };
+    const colShad = document.getElementById('col-shad');
+    const colHigh = document.getElementById('col-high');
 
     const PRESETS = {
-      reset: { exp: 0, con: 0, sat: 0, temp: 0, grain: 0 },
-      cinema: { exp: 8, con: 24, sat: 16, temp: 14, grain: 8 },
-      moody: { exp: -10, con: 32, sat: -25, temp: -12, grain: 16 },
-      vivid: { exp: 12, con: 20, sat: 35, temp: 8, grain: 0 },
+      reset: { exp: 0, con: 0, high: 0, shad: 0, sat: 0, temp: 0, tint: 0, stint: 0, htint: 0, fade: 0, vig: 0, grain: 0, colShad: '#0ea5e9', colHigh: '#fb923c' },
+      cinema: { exp: 8, con: 24, high: -10, shad: 12, sat: 16, temp: 12, tint: 0, stint: 22, htint: 24, fade: 4, vig: 20, grain: 8, colShad: '#0ea5e9', colHigh: '#fb923c' },
+      moody: { exp: -10, con: 32, high: -18, shad: -8, sat: -25, temp: -10, tint: 4, stint: 24, htint: 10, fade: 14, vig: 32, grain: 16, colShad: '#1e40af', colHigh: '#94a3b8' },
+      vivid: { exp: 12, con: 20, high: 8, shad: 16, sat: 36, temp: 8, tint: -2, stint: 8, htint: 14, fade: 0, vig: 10, grain: 0, colShad: '#38bdf8', colHigh: '#fde047' },
+      kodak: { exp: 6, con: 18, high: -14, shad: 14, sat: 12, temp: 16, tint: 6, stint: 14, htint: 26, fade: 12, vig: 22, grain: 18, colShad: '#0f766e', colHigh: '#f59e0b' },
+      cyber: { exp: 4, con: 30, high: 12, shad: 8, sat: 28, temp: -14, tint: 18, stint: 32, htint: 28, fade: 6, vig: 26, grain: 10, colShad: '#06b6d4', colHigh: '#ec4899' },
+      noir: { exp: 4, con: 44, high: 10, shad: -14, sat: -100, temp: 0, tint: 0, stint: 0, htint: 0, fade: 10, vig: 40, grain: 22, colShad: '#000000', colHigh: '#ffffff' },
     };
 
     let sourceCanvas = document.createElement('canvas');
     let sourceCtx = sourceCanvas.getContext('2d');
+    let scopeMode = 'hist';
+    let holdRaw = false;
 
-    function buildSampleFrame() {
+    function hexToRgb(hex) {
+      const n = parseInt(hex.slice(1), 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+    }
+
+    function buildSampleFrame(kind = 'sunset') {
       const w = 960, h = 600;
       sourceCanvas.width = w;
       sourceCanvas.height = h;
       const g = sourceCtx.createLinearGradient(0, 0, w, h);
-      g.addColorStop(0, '#1e293b');
-      g.addColorStop(0.5, '#3b2d54');
-      g.addColorStop(1, '#7c2d12');
-      sourceCtx.fillStyle = g;
-      sourceCtx.fillRect(0, 0, w, h);
 
-      // Sun / keylight orb + architectural silhouettes
-      sourceCtx.fillStyle = '#fb923c';
-      sourceCtx.beginPath();
-      sourceCtx.arc(w * 0.65, h * 0.36, 95, 0, Math.PI * 2);
-      sourceCtx.fill();
+      if (kind === 'portrait') {
+        g.addColorStop(0, '#334155');
+        g.addColorStop(1, '#1e1b4b');
+        sourceCtx.fillStyle = g;
+        sourceCtx.fillRect(0, 0, w, h);
+        // Warm key-lit portrait silhouette + soft rim
+        const skinGrad = sourceCtx.createRadialGradient(w * 0.5, h * 0.42, 20, w * 0.5, h * 0.45, 160);
+        skinGrad.addColorStop(0, '#f3c6a5');
+        skinGrad.addColorStop(0.7, '#b47858');
+        skinGrad.addColorStop(1, '#3b241b');
+        sourceCtx.fillStyle = skinGrad;
+        sourceCtx.beginPath();
+        sourceCtx.arc(w * 0.5, h * 0.42, 115, 0, Math.PI * 2);
+        sourceCtx.fill();
+        sourceCtx.fillStyle = '#0f172a';
+        sourceCtx.beginPath();
+        sourceCtx.ellipse(w * 0.5, h * 0.82, 210, 170, 0, 0, Math.PI * 2);
+        sourceCtx.fill();
+      } else if (kind === 'neon') {
+        g.addColorStop(0, '#090919');
+        g.addColorStop(0.5, '#1e1b4b');
+        g.addColorStop(1, '#4c0519');
+        sourceCtx.fillStyle = g;
+        sourceCtx.fillRect(0, 0, w, h);
+        sourceCtx.strokeStyle = '#38bdf8';
+        sourceCtx.lineWidth = 8;
+        sourceCtx.strokeRect(180, 120, 600, 360);
+        sourceCtx.fillStyle = '#f43f5e';
+        sourceCtx.beginPath();
+        sourceCtx.arc(w * 0.5, h * 0.5, 90, 0, Math.PI * 2);
+        sourceCtx.fill();
+      } else {
+        g.addColorStop(0, '#1e293b');
+        g.addColorStop(0.5, '#3b2d54');
+        g.addColorStop(1, '#7c2d12');
+        sourceCtx.fillStyle = g;
+        sourceCtx.fillRect(0, 0, w, h);
+        sourceCtx.fillStyle = '#fb923c';
+        sourceCtx.beginPath();
+        sourceCtx.arc(w * 0.65, h * 0.36, 95, 0, Math.PI * 2);
+        sourceCtx.fill();
+        sourceCtx.fillStyle = '#0f172a';
+        sourceCtx.fillRect(80, 320, 210, 280);
+        sourceCtx.fillRect(340, 250, 180, 350);
+      }
 
-      sourceCtx.fillStyle = '#0f172a';
-      sourceCtx.fillRect(80, 320, 210, 280);
-      sourceCtx.fillRect(340, 250, 180, 350);
-      sourceCtx.fillStyle = '#e2e8f0';
-      sourceCtx.font = 'bold 34px system-ui';
-      sourceCtx.fillText('COLOR GRADE SAMPLE', 80, 110);
-      sourceCtx.font = '18px monospace';
-      sourceCtx.fillText('Upload any photo or export a .CUBE LUT', 80, 145);
+      sourceCtx.fillStyle = 'rgba(255,255,255,0.88)';
+      sourceCtx.font = 'bold 28px system-ui';
+      sourceCtx.fillText(`SAMPLE · ${kind.toUpperCase()}`, 48, 64);
+    }
+
+    function getConfig() {
+      return {
+        exp: Number(sliders.exp.value),
+        con: Number(sliders.con.value),
+        high: Number(sliders.high.value),
+        shad: Number(sliders.shad.value),
+        sat: Number(sliders.sat.value),
+        temp: Number(sliders.temp.value),
+        tint: Number(sliders.tint.value),
+        stint: Number(sliders.stint.value),
+        htint: Number(sliders.htint.value),
+        fade: Number(sliders.fade.value),
+        vig: Number(sliders.vig.value),
+        grain: Number(sliders.grain.value),
+        split: Number(sliders.split.value),
+        shadRgb: hexToRgb(colShad.value),
+        highRgb: hexToRgb(colHigh.value),
+      };
     }
 
     function applyGradeToRGB(r, g, b, cfg) {
@@ -132,14 +296,44 @@
       const satFactor = 1 + cfg.sat / 100;
 
       r *= expFactor; g *= expFactor; b *= expFactor;
+
+      // Shadows / Highlights recovery
+      const luma01 = Math.max(0, Math.min(1, (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255));
+      const shadWeight = Math.pow(1 - luma01, 2);
+      const highWeight = Math.pow(luma01, 2);
+      const toneShift = cfg.shad * 0.9 * shadWeight + cfg.high * 0.9 * highWeight;
+      r += toneShift; g += toneShift; b += toneShift;
+
+      // Contrast + Matte Fade
       r = conFactor * (r - 128) + 128;
       g = conFactor * (g - 128) + 128;
       b = conFactor * (b - 128) + 128;
+      if (cfg.fade > 0) {
+        const floor = cfg.fade * 1.3;
+        r = floor + r * (1 - floor / 255);
+        g = floor + g * (1 - floor / 255);
+        b = floor + b * (1 - floor / 255);
+      }
 
+      // Saturation + White Balance (Temp / Tint)
       const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      r = lum + (r - lum) * satFactor + cfg.temp * 1.1;
-      g = lum + (g - lum) * satFactor;
-      b = lum + (b - lum) * satFactor - cfg.temp * 1.1;
+      r = lum + (r - lum) * satFactor + cfg.temp * 1.1 + cfg.tint * 0.6;
+      g = lum + (g - lum) * satFactor - cfg.tint * 0.8;
+      b = lum + (b - lum) * satFactor - cfg.temp * 1.1 + cfg.tint * 0.6;
+
+      // Split Toning
+      if (cfg.stint > 0) {
+        const sAmt = (cfg.stint / 100) * shadWeight * 0.55;
+        r = r * (1 - sAmt) + cfg.shadRgb[0] * sAmt;
+        g = g * (1 - sAmt) + cfg.shadRgb[1] * sAmt;
+        b = b * (1 - sAmt) + cfg.shadRgb[2] * sAmt;
+      }
+      if (cfg.htint > 0) {
+        const hAmt = (cfg.htint / 100) * highWeight * 0.55;
+        r = r * (1 - hAmt) + cfg.highRgb[0] * hAmt;
+        g = g * (1 - hAmt) + cfg.highRgb[1] * hAmt;
+        b = b * (1 - hAmt) + cfg.highRgb[2] * hAmt;
+      }
 
       return [
         Math.max(0, Math.min(255, r)),
@@ -148,31 +342,85 @@
       ];
     }
 
+    function drawScopes(imgData, w, h) {
+      const sw = scopeCanvas.width;
+      const sh = scopeCanvas.height;
+      scopeCtx.fillStyle = '#05050a';
+      scopeCtx.fillRect(0, 0, sw, sh);
+
+      // Subtle scope grid lines
+      scopeCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+      scopeCtx.lineWidth = 1;
+      for (let i = 1; i < 4; i++) {
+        const gy = (sh / 4) * i;
+        scopeCtx.beginPath(); scopeCtx.moveTo(0, gy); scopeCtx.lineTo(sw, gy); scopeCtx.stroke();
+      }
+
+      if (scopeMode === 'hist') {
+        const hr = new Uint32Array(256);
+        const hg = new Uint32Array(256);
+        const hb = new Uint32Array(256);
+        for (let i = 0; i < imgData.data.length; i += 16) {
+          hr[imgData.data[i]]++;
+          hg[imgData.data[i + 1]]++;
+          hb[imgData.data[i + 2]]++;
+        }
+        const maxVal = Math.max(1, ...hr, ...hg, ...hb);
+        const drawChan = (arr, color) => {
+          scopeCtx.strokeStyle = color;
+          scopeCtx.lineWidth = 1.5;
+          scopeCtx.beginPath();
+          for (let x = 0; x < 256; x++) {
+            const px = (x / 255) * sw;
+            const py = sh - (arr[x] / maxVal) * (sh - 8);
+            if (x === 0) scopeCtx.moveTo(px, py);
+            else scopeCtx.lineTo(px, py);
+          }
+          scopeCtx.stroke();
+        };
+        drawChan(hr, 'rgba(244,63,94,0.85)');
+        drawChan(hg, 'rgba(52,211,153,0.85)');
+        drawChan(hb, 'rgba(56,189,248,0.85)');
+      } else {
+        scopeCtx.fillStyle = 'rgba(167,139,250,0.22)';
+        const stepX = Math.max(2, Math.floor(w / 180));
+        const stepY = Math.max(2, Math.floor(h / 90));
+        for (let y = 0; y < h; y += stepY) {
+          for (let x = 0; x < w; x += stepX) {
+            const i = (y * w + x) * 4;
+            const luma = 0.2126 * imgData.data[i] + 0.7152 * imgData.data[i + 1] + 0.0722 * imgData.data[i + 2];
+            const sx = (x / w) * sw;
+            const sy = sh - (luma / 255) * (sh - 6) - 3;
+            scopeCtx.fillRect(sx, sy, 2, 2);
+          }
+        }
+      }
+    }
+
     function render() {
       const w = sourceCanvas.width;
       const h = sourceCanvas.height;
       canvas.width = w;
       canvas.height = h;
 
-      const cfg = {
-        exp: Number(sliders.exp.value),
-        con: Number(sliders.con.value),
-        sat: Number(sliders.sat.value),
-        temp: Number(sliders.temp.value),
-        grain: Number(sliders.grain.value),
-        split: Number(sliders.split.value),
-      };
-
+      const cfg = getConfig();
       document.getElementById('val-exp').textContent = cfg.exp;
       document.getElementById('val-con').textContent = cfg.con;
+      document.getElementById('val-high').textContent = cfg.high;
+      document.getElementById('val-shad').textContent = cfg.shad;
       document.getElementById('val-sat').textContent = cfg.sat;
       document.getElementById('val-temp').textContent = cfg.temp;
+      document.getElementById('val-tint').textContent = cfg.tint;
+      document.getElementById('val-fade').textContent = cfg.fade;
+      document.getElementById('val-vig').textContent = cfg.vig;
       document.getElementById('val-grain').textContent = cfg.grain;
       document.getElementById('val-split').textContent = `${cfg.split}%`;
 
       const srcData = sourceCtx.getImageData(0, 0, w, h);
       const outData = ctx.createImageData(w, h);
-      const splitX = Math.round((cfg.split / 100) * w);
+      const splitX = holdRaw ? w : Math.round((cfg.split / 100) * w);
+      const cx = w / 2, cy = h / 2;
+      const maxDist = Math.hypot(cx, cy);
 
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
@@ -185,7 +433,12 @@
             outData.data[i + 1] = g;
             outData.data[i + 2] = b;
           } else {
-            const [nr, ng, nb] = applyGradeToRGB(r, g, b, cfg);
+            let [nr, ng, nb] = applyGradeToRGB(r, g, b, cfg);
+            if (cfg.vig > 0) {
+              const dist = Math.hypot(x - cx, y - cy) / maxDist;
+              const vFactor = 1 - Math.pow(dist, 2) * (cfg.vig / 85);
+              nr *= vFactor; ng *= vFactor; nb *= vFactor;
+            }
             const noise = cfg.grain ? (Math.random() - 0.5) * cfg.grain * 2 : 0;
             outData.data[i] = Math.max(0, Math.min(255, nr + noise));
             outData.data[i + 1] = Math.max(0, Math.min(255, ng + noise));
@@ -196,13 +449,15 @@
       }
 
       ctx.putImageData(outData, 0, 0);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(splitX - 1, 0, 2, h);
+      if (!holdRaw && splitX > 0 && splitX < w) {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(splitX - 1, 0, 2, h);
+      }
+      drawScopes(outData, w, h);
     }
 
-    upload.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    function loadImageFile(file) {
+      if (!file || !file.type.startsWith('image/')) return;
       const img = new Image();
       img.onload = () => {
         const scale = Math.min(1, 1080 / img.width);
@@ -212,44 +467,128 @@
         render();
       };
       img.src = URL.createObjectURL(file);
+    }
+
+    upload.addEventListener('change', (e) => loadImageFile(e.target.files?.[0]));
+
+    const dropZone = document.getElementById('drop-zone');
+    dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-violet-500'); });
+    dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-violet-500'));
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropZone.classList.remove('border-violet-500');
+      loadImageFile(e.dataTransfer.files?.[0]);
+    });
+
+    // Drag canvas directly to scrub Before/After split
+    let wiping = false;
+    const setWipeFromPointer = (clientX) => {
+      const rect = canvas.getBoundingClientRect();
+      const pct = Math.max(0, Math.min(100, Math.round(((clientX - rect.left) / Math.max(rect.width, 1)) * 100)));
+      sliders.split.value = String(pct);
+      render();
+    };
+    canvas.addEventListener('pointerdown', (e) => { wiping = true; canvas.setPointerCapture?.(e.pointerId); setWipeFromPointer(e.clientX); });
+    canvas.addEventListener('pointermove', (e) => { if (wiping) setWipeFromPointer(e.clientX); });
+    window.addEventListener('pointerup', () => { wiping = false; });
+
+    // Hold to compare RAW
+    const holdBtn = document.getElementById('hold-raw-btn');
+    holdBtn.addEventListener('pointerdown', () => { holdRaw = true; render(); });
+    window.addEventListener('pointerup', () => { if (holdRaw) { holdRaw = false; render(); } });
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && e.target.tagName !== 'INPUT') { e.preventDefault(); if (!holdRaw) { holdRaw = true; render(); } }
+    });
+    window.addEventListener('keyup', (e) => {
+      if (e.code === 'Space' && holdRaw) { holdRaw = false; render(); }
     });
 
     Object.values(sliders).forEach((s) => s.addEventListener('input', render));
+    colShad.addEventListener('input', render);
+    colHigh.addEventListener('input', render);
 
-    document.querySelectorAll('.preset-btn').forEach((btn) => {
+    // Sample buttons
+    document.querySelectorAll('.sample-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const p = PRESETS[btn.dataset.preset];
-        if (!p) return;
-        sliders.exp.value = p.exp;
-        sliders.con.value = p.con;
-        sliders.sat.value = p.sat;
-        sliders.temp.value = p.temp;
-        sliders.grain.value = p.grain;
+        document.querySelectorAll('.sample-btn').forEach((b) => { b.className = 'sample-btn rounded-lg bg-white/10 px-2 py-1.5 text-slate-300 hover:bg-white/20'; });
+        btn.className = 'sample-btn rounded-lg bg-violet-600 px-2 py-1.5 text-white';
+        buildSampleFrame(btn.dataset.sample);
         render();
       });
     });
 
-    document.getElementById('export-png').addEventListener('click', () => {
+    // Tab switcher
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const isBasic = btn.dataset.tab === 'basic';
+        document.getElementById('panel-basic').classList.toggle('hidden', !isBasic);
+        document.getElementById('panel-creative').classList.toggle('hidden', isBasic);
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'tab-btn rounded-lg bg-violet-600 py-1.5 font-semibold text-white'
+            : 'tab-btn rounded-lg py-1.5 font-semibold text-slate-400 hover:text-white';
+        });
+      });
+    });
+
+    // Scope switcher
+    document.querySelectorAll('.scope-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        scopeMode = btn.dataset.scope;
+        document.querySelectorAll('.scope-btn').forEach((b) => {
+          b.className = b === btn
+            ? 'scope-btn rounded-lg bg-violet-600 px-2.5 py-1 text-white'
+            : 'scope-btn rounded-lg bg-white/10 px-2.5 py-1 text-slate-300 hover:bg-white/20';
+        });
+        render();
+      });
+    });
+
+    // Presets
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = PRESETS[btn.dataset.preset];
+        if (!p) return;
+        sliders.exp.value = p.exp; sliders.con.value = p.con;
+        sliders.high.value = p.high; sliders.shad.value = p.shad;
+        sliders.sat.value = p.sat; sliders.temp.value = p.temp;
+        sliders.tint.value = p.tint; sliders.stint.value = p.stint;
+        sliders.htint.value = p.htint; sliders.fade.value = p.fade;
+        sliders.vig.value = p.vig; sliders.grain.value = p.grain;
+        colShad.value = p.colShad; colHigh.value = p.colHigh;
+        render();
+      });
+    });
+
+    const downloadImage = (mime, ext) => {
       const prevSplit = sliders.split.value;
       sliders.split.value = '0';
       render();
       const a = document.createElement('a');
-      a.download = 'ajith-studio-graded.png';
-      a.href = canvas.toDataURL('image/png');
+      a.download = `ajith-studio-graded.${ext}`;
+      a.href = canvas.toDataURL(mime, 0.94);
       a.click();
       sliders.split.value = prevSplit;
       render();
+      statusMsg.textContent = `Exported ajith-studio-graded.${ext}`;
+    };
+
+    document.getElementById('export-png').addEventListener('click', () => downloadImage('image/png', 'png'));
+    document.getElementById('export-jpg').addEventListener('click', () => downloadImage('image/jpeg', 'jpg'));
+
+    document.getElementById('copy-preset').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(getConfig(), null, 2));
+        statusMsg.textContent = 'Copied grade JSON settings to clipboard.';
+      } catch {
+        statusMsg.textContent = 'Clipboard permission blocked.';
+      }
     });
 
     document.getElementById('export-cube').addEventListener('click', () => {
-      const size = 17;
-      const cfg = {
-        exp: Number(sliders.exp.value),
-        con: Number(sliders.con.value),
-        sat: Number(sliders.sat.value),
-        temp: Number(sliders.temp.value),
-      };
-      let lines = ['TITLE "Ajith Studio Grade"', `LUT_3D_SIZE ${size}`, ''];
+      const size = Number(document.getElementById('lut-size').value) || 17;
+      const cfg = getConfig();
+      const lines = ['TITLE "Ajith Studio Grade"', `LUT_3D_SIZE ${size}`, ''];
       for (let b = 0; b < size; b++) {
         for (let g = 0; g < size; g++) {
           for (let r = 0; r < size; r++) {
@@ -265,12 +604,13 @@
       }
       const blob = new Blob([lines.join('\n')], { type: 'text/plain' });
       const a = document.createElement('a');
-      a.download = 'ajith-studio-lut.cube';
+      a.download = `ajith-studio-${size}x.cube`;
       a.href = URL.createObjectURL(blob);
       a.click();
+      statusMsg.textContent = `Exported ${size}³ .CUBE LUT file.`;
     });
 
-    buildSampleFrame();
+    buildSampleFrame('sunset');
     render();
   </script>
 </body>
